@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="uk">
+<html lang="uk" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,79 +11,119 @@
 </head>
 <body>
 
-<div class="bgAura" aria-hidden="true"></div>
+<!--  background: sky, stars, sun and moon in the same orbit -->
+<div class="sky" aria-hidden="true">
+  <div class="skyLayer skyDay"></div>
+  <div class="skyLayer skyNight"></div>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="stars" id="stars"></div>
 
-<div class="app" id="app" data-theme="light">
+  <div class="orbit" id="orbit">
+    <div class="arm armSun">
+      <div class="body bodySun">
+        <div class="sun">
+          <div class="rays" id="rays"></div>
+          <div class="sunDisc"></div>
+        </div>
+      </div>
+    </div>
+    <div class="arm armMoon">
+      <div class="body bodyMoon">
+        <div class="moon"></div>
+      </div>
+    </div>
+  </div>
+</div>
 
-  <header class="topbar">
+<div class="app" id="app">
+
+  <header class="topbar glass">
     <div class="brand">Breathe <span class="brandEmoji" aria-hidden="true">&#9729;&#65039;</span></div>
     <div class="topControls">
       <div class="segmented" role="group" aria-label="Language">
         <button type="button" class="langBtn" data-lang="en">EN</button>
         <button type="button" class="langBtn active" data-lang="uk">UA</button>
       </div>
+
       <button type="button" class="switchBtn" id="soundToggle" role="switch" aria-checked="true" aria-label="Sound cues">
         <span class="switchTrack"><span class="switchKnob">
-          <svg class="iconOn" viewBox="0 0 20 20" width="12" height="12" aria-hidden="true">
+          <svg class="ico on" viewBox="0 0 20 20" width="12" height="12" aria-hidden="true">
             <path d="M4 7.5v5h2.8l4 3v-11l-4 3H4z" fill="currentColor"/>
-            <path d="M12.5 7.2a4 4 0 0 1 0 5.6" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-            <path d="M14.6 5.3a7 7 0 0 1 0 9.4" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".7"/>
+            <path d="M12.8 7.4v5.2M15.2 5.6v8.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
           </svg>
-          <svg class="iconOff" viewBox="0 0 20 20" width="12" height="12" aria-hidden="true">
+          <svg class="ico off" viewBox="0 0 20 20" width="12" height="12" aria-hidden="true">
             <path d="M4 7.5v5h2.8l4 3v-11l-4 3H4z" fill="currentColor"/>
-            <line x1="12.5" y1="7.5" x2="17" y2="12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-            <line x1="17" y1="7.5" x2="12.5" y2="12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M13 7.5l4.4 5M17.4 7.5l-4.4 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
           </svg>
         </span></span>
       </button>
+
       <button type="button" class="switchBtn" id="themeToggle" role="switch" aria-checked="false" aria-label="Dark mode">
         <span class="switchTrack"><span class="switchKnob">
-          <svg class="iconOn" viewBox="0 0 20 20" width="12" height="12" aria-hidden="true">
-            <circle cx="10" cy="10" r="3.4" fill="currentColor"/>
-            <g stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
-              <line x1="10" y1="2.3" x2="10" y2="4.2"/><line x1="10" y1="15.8" x2="10" y2="17.7"/>
-              <line x1="2.3" y1="10" x2="4.2" y2="10"/><line x1="15.8" y1="10" x2="17.7" y2="10"/>
+          
+          <!-- light theme: sun (circle and triangles) -->
+          
+          <svg class="ico off" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.3" fill="currentColor"/>
+            <g fill="currentColor">
+              <path d="M10 1.6l1.5 3.2h-3z"/>
+              <path d="M10 18.4l-1.5-3.2h3z"/>
+              <path d="M1.6 10l3.2-1.5v3z"/>
+              <path d="M18.4 10l-3.2 1.5v-3z"/>
+              <path d="M4.1 4.1l3.3 1.2-2.1 2.1z"/>
+              <path d="M15.9 15.9l-3.3-1.2 2.1-2.1z"/>
+              <path d="M15.9 4.1l-1.2 3.3-2.1-2.1z"/>
+              <path d="M4.1 15.9l1.2-3.3 2.1 2.1z"/>
             </g>
           </svg>
-          <svg class="iconOff" viewBox="0 0 20 20" width="12" height="12" aria-hidden="true">
-            <path d="M14.5 3.5a7 7 0 1 0 2 11 8.5 8.5 0 0 1-2-11z" fill="currentColor"/>
+          
+          <!-- dark theme: half-moon -->
+          
+          <svg class="ico on" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+            <path d="M10 2.6a7.4 7.4 0 0 1 0 14.8z" fill="currentColor"/>
           </svg>
         </span></span>
       </button>
     </div>
   </header>
 
-  <div class="modeSelect" role="tablist" aria-label="Breathing technique">
-    <button type="button" class="modeBtn active" data-mode="box" role="tab" aria-selected="true">Box</button>
-    <button type="button" class="modeBtn" data-mode="478" role="tab" aria-selected="false">4-7-8</button>
-  </div>
-
-  <div class="settings" id="settingsBox">
-    <div class="field">
-      <label id="lblSession">Session</label>
-      <select id="boxSession"></select>
+  <div class="settingsPanel glass">
+    <div class="modeSelect" role="tablist" aria-label="Breathing technique">
+      <button type="button" class="modeBtn active" data-mode="box" role="tab" aria-selected="true">Box</button>
+      <button type="button" class="modeBtn" data-mode="478" role="tab" aria-selected="false">4-7-8</button>
     </div>
-    <div class="field">
-      <label id="lblPhase">Phase length</label>
-      <div class="stepperRow">
-        <button type="button" class="stepBtn" id="phaseMinus" aria-label="Decrease">&minus;</button>
-        <div class="stepValue" id="phaseVal">04</div>
-        <button type="button" class="stepBtn" id="phasePlus" aria-label="Increase">+</button>
+
+    <div class="settings" id="settingsBox">
+      <div class="field">
+        <label id="lblSession">Session</label>
+        <select id="boxSession"></select>
+      </div>
+      <div class="field">
+        <label id="lblPhase">Phase length</label>
+        <div class="stepperRow">
+          <button type="button" class="stepBtn" id="phaseMinus" aria-label="Decrease">&minus;</button>
+          <div class="stepValue" id="phaseVal">04</div>
+          <button type="button" class="stepBtn" id="phasePlus" aria-label="Increase">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings" id="settings478" hidden>
+      <div class="field">
+        <label id="lbl478Session">Session</label>
+        <select id="s478Session"></select>
       </div>
     </div>
   </div>
 
-  <div class="settings" id="settings478" hidden>
-    <div class="field">
-      <label id="lbl478Session">Session</label>
-      <select id="s478Session"></select>
-    </div>
-  </div>
-
-  <div class="stageCard">
-    <div class="particles" aria-hidden="true">
-      <span class="particle p1"></span><span class="particle p2"></span>
-      <span class="particle p3"></span><span class="particle p4"></span>
+  <div class="stageCard glass glassStrong">
+    <div class="shapes" aria-hidden="true">
+      <span class="shape sCircle"></span>
+      <span class="shape sTri"></span>
+      <span class="shape sDia"></span>
+      <span class="shape sCircle2"></span>
     </div>
 
     <div class="timeChip">
