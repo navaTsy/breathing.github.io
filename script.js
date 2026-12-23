@@ -3,7 +3,7 @@
 
   var BOX_MIN = 3, BOX_MAX = 14;
   var SESSION_MINUTES = [1,2,3,5,10,15];
-  var BAR_MAX = [50,66,80,90,80,66,50];
+  var BAR_MAX = [62,86,112,138,152,138,112,86,62];
   var BAR_FLOOR_RATIO = 0.22;
 
   var STRINGS = {
@@ -30,7 +30,6 @@
   };
 
   var $ = function(id){ return document.getElementById(id); };
-  var appEl = $('app');
   var langBtns = Array.prototype.slice.call(document.querySelectorAll('.langBtn'));
   var themeToggle = $('themeToggle');
   var soundToggle = $('soundToggle');
@@ -59,9 +58,41 @@
   var resetBtn = $('resetBtn');
   var hintText = $('hintText');
 
-  // ---------------------------------------------------------------
-  // language / theme / sound
-  // ---------------------------------------------------------------
+  // scenery: sun rays (triangles) and stars (4-point shapes)
+
+  (function buildRays(){
+    var rays = $('rays');
+    var COUNT = 12;
+    for (var i = 0; i < COUNT; i++){
+      var r = document.createElement('span');
+      r.className = 'ray';
+      r.style.setProperty('--a', (i * (360 / COUNT)) + 'deg');
+      r.style.setProperty('--rh', 'calc(var(--S) * ' + (i % 2 === 0 ? '.34' : '.22') + ')');
+      rays.appendChild(r);
+    }
+  })();
+
+  (function buildStars(){
+    var box = $('stars');
+    var seed = 7;
+    function rnd(){ seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    for (var i = 0; i < 46; i++){
+      var st = document.createElement('span');
+      st.className = 'star';
+      var size = 5 + Math.round(rnd() * 9);
+      st.style.width = size + 'px';
+      st.style.height = size + 'px';
+      st.style.left = (rnd() * 100) + '%';
+      st.style.top = (rnd() * 100) + '%';
+      st.style.animationDelay = (-rnd() * 4) + 's';
+      st.style.animationDuration = (3 + rnd() * 3) + 's';
+      box.appendChild(st);
+    }
+  })();
+
+
+  // language / theme / sound   (brand text is fixed English, never translated)
+
   var lang = 'uk';
   var dark = false;
   var soundOn = true;
@@ -77,7 +108,7 @@
 
   themeToggle.addEventListener('click', function(){
     dark = !dark;
-    appEl.setAttribute('data-theme', dark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     themeToggle.setAttribute('aria-checked', String(dark));
   });
 
@@ -118,9 +149,9 @@
     refreshIdleDisplay();
   }
 
-  // ---------------------------------------------------------------
-  // phase-length stepper
-  // ---------------------------------------------------------------
+
+  // phase-length stepper (box mode only)
+
   var boxPhaseSec = 4;
   function renderPhaseVal(){ phaseVal.textContent = pad2(boxPhaseSec); }
   phaseMinus.addEventListener('click', function(){
@@ -130,9 +161,9 @@
     if (boxPhaseSec < BOX_MAX){ boxPhaseSec++; renderPhaseVal(); if (status==='idle') updateClockPreview(); }
   });
 
-  // ---------------------------------------------------------------
+ 
   // mode switching
-  // ---------------------------------------------------------------
+
   var mode = 'box';
   modeBtns.forEach(function(btn){
     btn.addEventListener('click', function(){
@@ -154,9 +185,9 @@
     sel.addEventListener('change', function(){ if (status === 'idle') updateClockPreview(); });
   });
 
-  // ---------------------------------------------------------------
-  // bars (breath visualization) - driven every frame
-  // ---------------------------------------------------------------
+
+  // bars (breath visualization) — driven every frame
+
   (function buildBars(){
     BAR_MAX.forEach(function(max){
       var el = document.createElement('span');
@@ -208,9 +239,9 @@
     }
   }
 
-  // ---------------------------------------------------------------
-  // sounds
-  // ---------------------------------------------------------------
+
+  // synthesized cue sounds (no external audio, no voice)
+
   var audioCtx = null;
   function ensureAudio(){
     if (!audioCtx){
@@ -242,9 +273,9 @@
     }catch(e){ /* audio is a non-essential enhancement */ }
   }
 
-  // ---------------------------------------------------------------
+
   // phase engine
-  // ---------------------------------------------------------------
+
   var status = 'idle'; // idle | running | paused | complete
   var rafId = null;
   var lastShownSessionSec = null;
@@ -349,7 +380,7 @@
     lastShownSessionSec = null;
     lastShownPhaseSec = null;
     setSettingsDisabled(true);
-    startBtn.disabled = true;
+    startBtn.hidden = true;
     pauseBtn.hidden = false;
     resetBtn.hidden = false;
     pauseBtn.textContent = T().pause;
@@ -390,7 +421,7 @@
     resetBtn.hidden = true;
     resetBarsVisual();
     playCue('hold');
-    startBtn.disabled = false;
+    startBtn.hidden = false;
     setSettingsDisabled(false);
     refreshIdleDisplay();
   }
@@ -401,7 +432,7 @@
     pauseBtn.hidden = true;
     resetBtn.hidden = true;
     resetBarsVisual();
-    startBtn.disabled = false;
+    startBtn.hidden = false;
     setSettingsDisabled(false);
     refreshIdleDisplay();
     updateClockPreview();
